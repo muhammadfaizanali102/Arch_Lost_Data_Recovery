@@ -1,133 +1,151 @@
-
 # Lost Data Retrieval (Digital Forensics)
 
-Simulating accidental file deletion and recovering deleted files in a safe test environment using file-system recovery and file carving techniques.
+[LinkedIn](www.linkedin.com/in/muhammadfaizan-ali-466559446) ([image](https://img.shields.io/badge/LinkedIn-Muhammad%20Faizan%20Ali-0A66C2?style=flat&logo=linkedin&logoColor=white)) [GitHub](https://github.com/muhammadfaizanali102) ([image](https://img.shields.io/badge/GitHub-muhammadfaizanali102-181717?style=flat&logo=github&logoColor=white))
 
-| Detail | Information |
-|---|---|
-| Project | Task 3: Lost Data Retrieval |
-| Internship | Cyber Security Internship |
-| Environment | Kali Linux |
-| File System | FAT32 |
-| Disk Image | 48 MB |
-| Tools | The Sleuth Kit, PhotoRec, Foremost, mtools |
-| Verification | MD5 Checksums |
-| Author | Muhammad Faizan Ali |
-| Category | Digital Forensics, Data Recovery |
+*Simulating accidental file deletion and recovering data in a safe test environment using file-system recovery and file carving techniques.*
 
-This project demonstrates how deleted files can be recovered from a FAT32 disk image. Six sample files were copied into a test image, deleted, and recovered using three digital forensics tools. The recovered files were verified against their original MD5 hashes.
+|                 |                                                            |
+| --------------- | ---------------------------------------------------------- |
+| **Project**     | Task 3: Lost Data Retrieval                                |
+| **Internship**  | Cyber Security Internship                                  |
+| **Environment** | Kali Linux                                                 |
+| **File System** | FAT32                                                      |
+| **Disk Image**  | 48 MB                                                      |
+| **Tools**       | The Sleuth Kit · PhotoRec · Foremost · dosfstools · mtools |
+| **Author**      | Muhammad Faizan Ali                                        |
+| **Category**    | Digital Forensics · Data Recovery                          |
+
+This project simulates accidental data loss and recovers deleted files from a disposable FAT32 disk image. Six sample files were added to the image, deleted, and recovered using three forensic recovery tools. The recovered files were verified against their original MD5 checksums.
 
 ---
 
 ## Why Deleted Files Can Be Recovered
 
-Deleting a file does not always immediately erase its contents. The file system may mark its directory entry as deleted and release the storage clusters for reuse. Until that space is overwritten, recovery tools may be able to retrieve the original data.
+Deleting a file does not always immediately erase its contents. The file system may mark its directory entry as deleted and release the storage clusters. The original data can remain on the disk until that space is overwritten.
 
-**Important:** After accidental data loss, stop using the affected device immediately. Work from a forensic image whenever possible rather than directly on the original storage device.
+**Important**
+
+The most important step after data loss is to **stop using the affected device immediately** so the deleted data is not overwritten. Always work from a forensic image whenever possible, rather than directly on the original storage device.
 
 ---
 
 ## The Lab, Step by Step
 
-### 1. Create a FAT32 Disk Image
+**1 & 2 — Create a FAT32 image and add six sample files**
 
-A 48 MB disk image was created and formatted with the FAT32 file system using Kali Linux.
+The project used a 48 MB FAT32 disk image containing two JPEG images, one PDF, two text files, and one CSV file. Original MD5 hashes were recorded before deletion.
 
-![Disk Image](Screenshots/Screenshot%202026-12-20%20195527.png)
+![Original files and hashes](Screenshots/Screenshot%202026-12-20%20195227.png)
 
-### 2. Add Six Sample Files
+![Disk image](Screenshots/Screenshot%202026-12-20%20195527.png)
 
-The following sample files were copied into the disk image:
+**3 — Simulate accidental deletion**
 
-- `data_lost_corrupted.jpg`
-- `data_lost_disk_failure.jpg`
-- `project.pdf`
-- `project_notes.txt`
-- `budget.csv`
-- `meeting_minutes.txt`
+All six sample files were deleted from the disk image. The directory was checked to confirm that no files remained visible.
 
-Original MD5 hashes were recorded before deletion.
+![After deletion](Screenshots/Screenshot%202026-12-20%20195707.png)
 
-![Original Files and Hashes](Screenshots/Screenshot%202026-12-20%20195227.png)
+**4 — Recover with The Sleuth Kit**
 
-### 3. Simulate Accidental Deletion
+The `fls` command identified deleted file entries, and `tsk_recover` recovered all six files from the FAT32 image.
 
-All six files were deleted from the FAT32 image. The image directory was checked to confirm that it no longer displayed any files.
+![Deleted file entries](Screenshots/Screenshot%202026-12-20%20195753.png)
 
-![Deleted Files](Screenshots/Screenshot%202026-12-20%20195707.png)
+![Sleuth Kit recovery](Screenshots/Screenshot%202026-12-20%20195833.png)
 
-### 4. Recover Files with The Sleuth Kit
+**5 — File carving with PhotoRec**
 
-The `fls` command was used to identify deleted directory entries. The `tsk_recover` command was then used to recover the deleted files.
+PhotoRec scanned the disk image and recovered two JPEG images and one PDF document.
 
-![Deleted Entries](Screenshots/Screenshot%202026-12-20%20195753.png)
+![PhotoRec recovery](Screenshots/Screenshot%202026-12-20%20200003.png)
 
-![Sleuth Kit Recovery](Screenshots/Screenshot%202026-12-20%20195833.png)
+**6 — File carving with Foremost**
 
-### 5. File Carving with PhotoRec
+Foremost recovered two JPEG images and one PDF document using file signatures.
 
-PhotoRec scanned the disk image and recovered three files: two JPEG images and one PDF document.
+![Foremost recovery](Screenshots/Screenshot%202026-12-20%20200054.png)
 
-![PhotoRec Recovery](Screenshots/Screenshot%202026-12-20%20200003.png)
+**7 — Verify integrity**
 
-### 6. File Carving with Foremost
+MD5 checksums were calculated for the recovered files and compared with the original checksums. All recovered files matched their original hashes.
 
-Foremost performed file carving and recovered two JPEG images and one PDF document.
-
-![Foremost Recovery](Screenshots/Screenshot%202026-12-20%20200054.png)
-
-### 7. Verify Recovered Files
-
-MD5 checksums were calculated and compared with the original files to verify data integrity.
-
-![MD5 Verification](Screenshots/Screenshot%202026-12-20%20200153.png)
+![MD5 integrity verification](Screenshots/Screenshot%202026-12-20%20200153.png)
 
 ---
 
-## Recovery Results
+## Results
 
-| File | Type | Sleuth Kit | PhotoRec | Foremost |
+| **File** | **Type** | **Sleuth Kit** | **PhotoRec** | **Foremost** |
 |---|---|---|---|---|
-| `data_lost_corrupted.jpg` | JPEG | Recovered | Recovered | Recovered |
-| `data_lost_disk_failure.jpg` | JPEG | Recovered | Recovered | Recovered |
-| `project.pdf` | PDF | Recovered | Recovered | Recovered |
-| `project_notes.txt` | Text | Recovered | Not recovered | Not recovered |
-| `budget.csv` | CSV | Recovered | Not recovered | Not recovered |
-| `meeting_minutes.txt` | Text | Recovered | Not recovered | Not recovered |
+| data_lost_corrupted.jpg | JPEG | Recovered | Recovered | Recovered |
+| data_lost_disk_failure.jpg | JPEG | Recovered | Recovered | Recovered |
+| project.pdf | PDF | Recovered | Recovered | Recovered |
+| project_notes.txt | Text | Recovered | Not recovered | Not recovered |
+| budget.csv | CSV | Recovered | Not recovered | Not recovered |
+| meeting_minutes.txt | Text | Recovered | Not recovered | Not recovered |
+
+The Sleuth Kit recovered all six files because the FAT32 file-system metadata was available. PhotoRec and Foremost recovered the three files with recognisable file signatures: two JPEG images and one PDF document.
+
+All recovered files passed MD5 verification.
 
 ### Recovery Summary
 
-| Recovery Tool | Files Recovered | MD5 Results |
+| **Recovery Tool** | **Files Recovered** | **MD5 Verification** |
 |---|---:|---|
 | The Sleuth Kit | 6 of 6 | All matched |
 | PhotoRec | 3 of 6 | All matched |
 | Foremost | 3 of 6 | All matched |
 
-The Sleuth Kit recovered all six files because the FAT32 file-system metadata was still available. PhotoRec and Foremost recovered the two JPEG images and PDF using file signatures, but did not recover the text and CSV files.
-
-All recovered files passed MD5 verification.
-
 ---
 
 ## Two Recovery Approaches
 
-| Approach | Tools | Preserves Original Names? | Main Purpose |
+| **Approach** | **Tools** | **Keeps names?** | **Main Purpose** |
 |---|---|---|---|
-| File-System Recovery | The Sleuth Kit | Usually yes | Uses file-system metadata to recover deleted files |
-| File Carving | PhotoRec, Foremost | No | Searches raw data for known file signatures |
+| File-system recovery | The Sleuth Kit | Usually yes | Uses file-system metadata to recover deleted files |
+| File carving | PhotoRec, Foremost | No | Scans raw disk data for known file signatures |
 
-File-system recovery is useful when file-system metadata is available. File carving is useful when metadata is missing or damaged, but it may not recover every file type.
+File-system recovery is useful when file-system metadata is available. File carving is useful when file-system metadata is missing or damaged, although it may not recover every file type.
 
 ---
 
-## Tools and Technologies
+## Reproduce It
 
-- **Kali Linux:** Forensic testing environment.
-- **The Sleuth Kit:** File-system investigation and deleted-file recovery.
-- **PhotoRec:** File carving and recovery.
-- **Foremost:** File carving based on file signatures.
-- **mtools:** File operations on the FAT32 disk image.
-- **MD5:** Integrity verification of recovered files.
+Install the required tools on Kali Linux:
+
+```bash
+sudo apt update
+sudo apt install sleuthkit testdisk foremost dosfstools mtools -y
+```
+
+Navigate to the project directory:
+
+```bash
+cd /root/Task3_Lost_Data_Recovery
+```
+
+The lab workflow uses the following commands:
+
+```bash
+# List deleted entries
+fls -r -d lab/usb.img
+
+# Recover files using The Sleuth Kit
+tsk_recover -e lab/usb.img recovered/sleuthkit
+
+# Recover files using PhotoRec
+photorec lab/usb.img
+
+# Recover files using Foremost
+foremost -v -i lab/usb.img -o recovered/foremost
+
+# Verify recovered file hashes
+md5sum recovered/sleuthkit/*
+```
+
+The disk image is excluded from the Git repository using `.gitignore`. Create your own test image and sample files before reproducing the recovery workflow.
+
+---
 
 ## Repository Structure
 
@@ -136,7 +154,7 @@ Task3_Lost_Data_Recovery/
 ├── README.md
 ├── .gitignore
 ├── lab/
-│   └── usb.img
+│   └── usb.img                 # Local test image, excluded from Git
 ├── sample_files/
 │   ├── data_lost_corrupted.jpg
 │   ├── data_lost_disk_failure.jpg
@@ -156,12 +174,8 @@ Task3_Lost_Data_Recovery/
 └── foremost_md5.txt
 ```
 
-The disk image and PhotoRec session file are excluded from Git using `.gitignore`.
-
 ---
 
 ## Ethical Note
 
-This project was performed in a controlled test environment using a disposable disk image and sample files. Data recovery should only be performed on storage devices that you own or are authorised to examine.
-
-Deleting a file does not guarantee that its contents are securely erased. Sensitive data should be protected through encryption or appropriate secure-erasure methods.
+This exercise was performed using a disposable disk image and sample files in a controlled test environment. Data recovery should only be performed on devices you own or are authorised to examine. Deleting a sensitive file does not guarantee secure erasure. Encryption or appropriate secure-wiping methods are needed to protect sensitive data.
