@@ -1,6 +1,6 @@
-# Lost Data Retrieval (Digital Forensics)
-
-[LinkedIn](www.linkedin.com/in/muhammadfaizan-ali-466559446) ([image](https://img.shields.io/badge/LinkedIn-Muhammad%20Faizan%20Ali-0A66C2?style=flat&logo=linkedin&logoColor=white)) [GitHub](https://github.com/muhammadfaizanali102) ([image](https://img.shields.io/badge/GitHub-muhammadfaizanali102-181717?style=flat&logo=github&logoColor=white))
+# Lost Data Retrieval(Digital Forensics)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=flat&logo=linkedin)](https://www.linkedin.com/in/muhammadfaizan-ali-466559446/)
+[![GitHub](https://img.shields.io/badge/GitHub-Arch__Lost__Data__Recovery-181717?style=flat&logo=github)](https://github.com/muhammadfaizanali102/Arch_Lost_Data_Recovery)
 
 *Simulating accidental file deletion and recovering data in a safe test environment using file-system recovery and file carving techniques.*
 
