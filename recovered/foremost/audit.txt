@@ -1,0 +1,26 @@
+Foremost version 1.5.7 by Jesse Kornblum, Kris Kendall, and Nick Mikus
+Audit File
+
+Foremost started at Sun Dec 20 20:10:08 2026
+Invocation: foremost -v -i lab/usb.img -o recovered/foremost 
+Output directory: /root/Task3_Lost_Data_Recovery/recovered/foremost
+Configuration file: /etc/foremost.conf
+------------------------------------------------------------------
+File: lab/usb.img
+Start: Sun Dec 20 20:10:08 2026
+Length: 48 MB (50331648 bytes)
+ 
+Num	 Name (bs=512)	       Size	 File Offset	 Comment 
+
+0:	00001545.jpg 	     124 KB 	     791040 	 
+1:	00001794.jpg 	     131 KB 	     918528 	 
+2:	00002058.pdf 	       1 KB 	    1053696 	 
+Finish: Sun Dec 20 20:10:09 2026
+
+3 FILES EXTRACTED
+	
+jpg:= 2
+pdf:= 1
+------------------------------------------------------------------
+
+Foremost finished at Sun Dec 20 20:10:09 2026

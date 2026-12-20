@@ -1,0 +1,6 @@
+0de436cec51856f5d4c9721545d322b1  data_lost_corrupted.jpg
+602b5cafe39bc4b0784b8353f338dd2e  data_lost_disk_failure.jpg
+e970ef88cbb7c761e02dd1057b219d44  project.pdf
+c679533c210d4b434c180ae1069361dd  meeting_minutes.txt
+65ff13324e0d954104e551b56bd75550  project_notes.txt
+63d67a75d43cdce24146d802790a7729  budget.csv
